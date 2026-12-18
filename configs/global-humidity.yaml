@@ -1,0 +1,27 @@
+project:
+  random_seed: 42
+run:
+  output_root: runs/global-humidity
+era5:
+  dataset: reanalysis-era5-land-monthly-means
+  years: [1991, 2020]
+  variables: [2m_dewpoint_temperature]
+  download_workers: 3
+  retain_native: true
+  source_resolution_degrees: 0.1
+  target_resolution_degrees: 0.5
+experiment:
+  representations: [baseline, relative_humidity, vpd]
+  k_values: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  methods: [kmeans, gmm_diag, gmm_full]
+  pca_variance: 0.99
+  training_sample_max: 30000
+  stability_sample_max: 15000
+  metric_sample_max: 2000
+  seeds: [42, 43, 44, 45, 46]
+  n_init: 5
+  stability_n_init: 3
+  spatial_folds: 5
+  spatial_block_degrees: 10
+  minimum_bootstrap_ari: 0.75
+  minimum_cluster_area: 0.01

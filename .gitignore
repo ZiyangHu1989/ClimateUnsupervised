@@ -49,3 +49,13 @@ runs/*/results/metrics/*
 !runs/*/results/metrics/*.json
 runs/*/results/manifests/*
 !runs/*/results/manifests/*.json
+
+# Run folders may be nested; generated experiment outputs stay local.
+runs/**/data/
+runs/**/results/
+results/
+**/.ml_env/
+*.log
+*.pid
+*.part
+*.tmp

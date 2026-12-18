@@ -6,6 +6,36 @@ features. It builds 24-dimensional 1991–2020 monthly climatologies from
 ERA5-Land, compares PCA-based K-means and Gaussian mixture models, freezes all
 unsupervised choices, and only then evaluates against Köppen–Geiger classes.
 
+## Global humidity experiment (current results)
+
+The controlled experiment compares temperature/rainfall alone with either relative
+humidity (RH) or vapour pressure deficit (VPD), derived from ERA5-Land dew-point
+temperature. All three representations use the same 94,206 global land cells,
+1991–2020, and the same computation budget. VPD is the preferred humidity
+representation for follow-up work; RH remains an informative comparison.
+
+At fixed K=6 with K-means:
+
+| Inputs | Bootstrap stability ARI | Köppen subclass ARI |
+|---|---:|---:|
+| Temperature + rainfall | 0.837 | 0.495 |
+| + RH | 0.968 | 0.528 |
+| + VPD | 0.981 | 0.516 |
+
+VPD improves bootstrap stability; RH has higher reference agreement at this
+resolution. With independently selected K, VPD selects K=7 (reference ARI 0.557)
+and the baseline K=6 (0.495); this comparison also changes cluster count.
+These results support investigating relevant inputs, rather than assuming more
+complex models or more features always improve the partition.
+
+- [Reproduction instructions](docs/global-humidity-reproduction.md)
+- [Experiment protocol](docs/global-humidity-protocol.md)
+
+The historical baseline workflow below uses larger sampling budgets. Use the
+refreshed baseline inside the humidity experiment for controlled comparisons.
+Existing Australian work remains available as historical context. This update
+adds no pressure, radiation, wind or full-feature experiment code.
+
 ## Method
 
 Each retained 0.5° land cell has twelve monthly mean temperatures in °C and
